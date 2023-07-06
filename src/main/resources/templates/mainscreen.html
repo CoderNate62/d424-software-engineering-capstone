@@ -16,7 +16,7 @@
 <body>
 
 <div class="container">
-    <h1>Nate’s Rise & Grind Coffee</h1>
+    <h1 th:text="${user.storeName}">Store</h1>
     <hr>
     <h2>Ingredients (i.e. "Parts")</h2>
     <form th:action="@{/mainscreen}">
