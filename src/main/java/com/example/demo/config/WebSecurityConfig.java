@@ -17,7 +17,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     protected void configure(HttpSecurity http) throws Exception {
         http
                 .authorizeRequests()
-                .antMatchers("/register", "/process_register").permitAll() // allow anonymous access to /register and /process_register
+                .antMatchers("/register", "/process_register", "/h2-console/**").permitAll() // allow anonymous access to /register, /process_register and /h2-console/**
                 .anyRequest().authenticated() // all other requests require authentication
                 .and()
                 .formLogin()
@@ -27,6 +27,9 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 .and()
                 .logout()
                 .permitAll();
+
+        http.csrf().disable(); // disable CSRF protection
+        http.headers().frameOptions().disable(); // disable frame options
     }
 
     @Override

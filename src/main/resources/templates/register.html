@@ -5,13 +5,13 @@
     <link rel="stylesheet" type="text/css" href="/css/styles.css">
   </head>
   <body>
-  <form action="/register" method="post">
+  <form action="/register" method="post" th:object="${user}">
     <label for="username">Username:</label>
-    <input type="text" id="username" name="username">
+    <input type="text" id="username" name="username" th:field="*{username}">
     <label for="password">Password:</label>
-    <input type="password" id="password" name="password">
+    <input type="password" id="password" name="password" th:field="*{password}">
     <label for="storeName">Store Name:</label>
-    <input type="text" id="storeName" name="storeName">
+    <input type="text" id="storeName" name="storeName" th:field="*{storeName}">
     <input type="submit" value="Register">
   </form>
   </body>
