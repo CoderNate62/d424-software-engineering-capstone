@@ -1,0 +1,83 @@
+commit 77f6a9942d1d5912a8911ed8392e18b8028f52d9
+Author: Nathaniel Allen <nall171@wgu.edu>
+Date:   Fri Apr 14 20:07:12 2023 -0500
+
+    Added README file and branch_history.txt
+
+commit 0aecefacec3774aa8ca88aec2accb7b9af7a7213
+Author: Nathaniel Allen <nall171@wgu.edu>
+Date:   Fri Apr 14 19:31:18 2023 -0500
+
+    Part J: Removal of unused validator to clean code.
+
+commit 118e1581253a261b5a1cd04ae2d351cf5e42e33d
+Author: Nathaniel Allen <nall171@wgu.edu>
+Date:   Fri Apr 14 18:49:59 2023 -0500
+
+    Error handling for Product to part stock levels, cosmetic changes.
+
+commit 78390c022e486cd7b2811384b2fe28e4ce1ea4dd
+Author: Nathaniel Allen <nall171@wgu.edu>
+Date:   Fri Apr 14 16:06:42 2023 -0500
+
+    Created confirmation or error if Buy Now button is clicked
+
+commit b767f2fafcde82301da2336c3f706f997d4c9ad1
+Author: Nathaniel Allen <nall171@wgu.edu>
+Date:   Fri Apr 14 11:52:34 2023 -0500
+
+    Error handling for min/max values, wording added
+
+commit 086b7a51969942d05c1e814121b3eee0b9490aea
+Author: Nathaniel Allen <nall171@wgu.edu>
+Date:   Fri Apr 14 01:01:47 2023 -0500
+
+    Part G: max/min added, renamed persistant storage, button change
+
+commit f5aef386cddcb110668c623ea1aa3725b3bee824
+Author: Nathaniel Allen <nall171@wgu.edu>
+Date:   Thu Apr 13 22:11:04 2023 -0500
+
+    Changed Part wording to Ingredient wording for coffee shop.
+
+commit 4cfadd70a0e56eb3d50f6f4a8d98fed8edff65e0
+Author: Nathaniel Allen <nall171@wgu.edu>
+Date:   Thu Apr 13 21:57:25 2023 -0500
+
+    Section F: Added Buy Now button and method.
+
+commit 254acf7a1963cde830b3db361fb563bccdd07b1d
+Author: Nathaniel Allen <nall171@wgu.edu>
+Date:   Thu Apr 13 14:46:26 2023 -0500
+
+    Section E: Added 5 parts and 5 products, fixed error that appeared.
+
+commit 4027591182085af638a70b85caf192ae3cb0751c
+Author: Nathaniel Allen <nall171@wgu.edu>
+Date:   Thu Apr 13 13:55:52 2023 -0500
+
+    Add About page, add navigation buttons to/from About page from Main page
+
+commit 7e86b250080889fbae342b624aaa20205c3a670d
+Author: Nathaniel Allen <nall171@wgu.edu>
+Date:   Thu Apr 13 12:30:08 2023 -0500
+
+    Completed Step C: Change shop name, Parts, and Products
+
+commit 3fdf7d2fe775e4046d2c99c094281d95c2fe0ed1
+Author: Zohar Sajith <zohar.sajith@cdw.com>
+Date:   Mon Feb 27 18:09:13 2023 +0000
+
+    Added Branching instructions to README
+
+commit affdd23c3819e75dd98f87e66da8ca6c113dd298
+Author: matt.alexander <matt.alexander@wgu.edu>
+Date:   Thu Feb 16 16:44:55 2023 -0500
+
+    Upload base project
+
+commit 39900dde284c2f532c35e98bdf1ab07661bcba23
+Author: Emilio Miller <emilio.miller@siriusfederal.com>
+Date:   Thu Feb 16 21:41:34 2023 +0000
+
+    Upload README
