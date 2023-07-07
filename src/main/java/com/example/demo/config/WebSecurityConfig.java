@@ -26,6 +26,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 .permitAll()
                 .and()
                 .logout()
+                .logoutSuccessUrl("/login") // redirect to login page after logout
                 .permitAll();
 
         http.csrf().disable(); // disable CSRF protection

@@ -75,7 +75,13 @@ public class MainScreenControllerr {
     }
 
     @GetMapping("/about")
-    public String showAboutPage(Model model) {
+    public String showAboutPage(Model model, Principal principal) {
+        // get the username of the logged-in user
+        if (principal != null) {
+            String loggedInUsername = principal.getName();
+            User user = userRepository.findByUsername(loggedInUsername);
+            model.addAttribute("user", user);
+        }
         return "about";
     }
 
