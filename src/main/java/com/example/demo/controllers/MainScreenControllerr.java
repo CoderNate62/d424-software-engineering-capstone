@@ -85,8 +85,13 @@ public class MainScreenControllerr {
         return "about";
     }
 
-    @PostConstruct
-    private void addSampleInventory() {
+    @GetMapping("/addSampleInventory")
+    public String addSampleInventoryAndRedirect() {
+        addSampleInventory();
+        return "redirect:/mainscreen";
+    }
+
+    public void addSampleInventory() {
         if (partService.listAll("").isEmpty() && productService.listAll("").isEmpty()) {
             // Create and save sample ingredients (parts)
             Part espresso = new Part("Espresso", 1.0, 500, 1000, 100);

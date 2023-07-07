@@ -92,7 +92,15 @@
         </tr>
         </tbody>
     </table>
-    <div><a th:href="@{/about}" class="btn btn-primary btn-sm mb-3" th:text="'About ' + ${user.storeName}">About this store</a></div>
+    <nav class="navbar navbar-light bg-light justify-content-between">
+        <div>
+            <a class="btn btn-primary" th:href="@{/about}" role="button" th:text="'About ' + ${user.storeName}">About this store</a>
+        </div>
+        <div>
+            Only if all inventory is zero:
+            <a class="btn btn-primary" th:href="@{/addSampleInventory}" role="button">Add Sample Inventory</a>
+        </div>
+    </nav>
 
 </div>
 </body>
