@@ -31,6 +31,10 @@ public class Product implements Serializable {
     @ManyToMany(cascade=CascadeType.ALL, mappedBy = "products")
     Set<Part> parts= new HashSet<>();
 
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
     public Product() {
     }
 
@@ -85,6 +89,14 @@ public class Product implements Serializable {
 
     public void setParts(Set<Part> parts) {
         this.parts = parts;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 
     public String toString(){

@@ -13,6 +13,7 @@ import java.util.List;
  *
  */
 public interface ProductRepository extends CrudRepository<Product,Long> {
-    @Query("SELECT p FROM Product p WHERE p.name LIKE %?1%")
-    public List<Product> search(String keyword);
+    @Query("SELECT p FROM Product p WHERE p.user.id = ?1")
+    public List<Product> findByUserId(Long userId);
+    List<Product> findByNameContaining(String keyword);
 }

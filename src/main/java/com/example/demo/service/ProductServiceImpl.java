@@ -32,6 +32,12 @@ public class ProductServiceImpl implements ProductService{
     }
 
     @Override
+    public List<Product> findByUserId(Long userId) {
+        return productRepository.findByUserId(userId);
+    }
+
+
+    @Override
     public Product findById(int theId) {
         Long theIdl=(long)theId;
         Optional<Product> result = productRepository.findById(theIdl);
@@ -62,7 +68,7 @@ public class ProductServiceImpl implements ProductService{
     }
     public List<Product> listAll(String keyword){
         if(keyword !=null){
-            return productRepository.search(keyword);
+            return productRepository.findByNameContaining(keyword);
         }
         return (List<Product>) productRepository.findAll();
     }

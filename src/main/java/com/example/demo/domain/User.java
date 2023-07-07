@@ -1,10 +1,9 @@
 package com.example.demo.domain;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import javax.persistence.*;
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class User implements Serializable {
@@ -16,6 +15,9 @@ public class User implements Serializable {
     private String username;
     private String password;
     private String storeName;
+
+    @OneToMany(mappedBy = "user")
+    private List<Product> products = new ArrayList<>();
 
     public User() {
     }
@@ -56,5 +58,13 @@ public class User implements Serializable {
 
     public void setStoreName(String storeName) {
         this.storeName = storeName;
+    }
+
+    public List<Product> getProducts() {
+        return products;
+    }
+
+    public void setProducts(List<Product> products) {
+        this.products = products;
     }
 }
