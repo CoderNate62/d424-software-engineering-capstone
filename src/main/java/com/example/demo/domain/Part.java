@@ -40,6 +40,10 @@ public class Part implements Serializable {
             inverseJoinColumns=@JoinColumn(name="product_id"))
     Set<Product> products= new HashSet<>();
 
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
     public Part() {
     }
 
@@ -115,6 +119,14 @@ public class Part implements Serializable {
 
     public void setMinInv(Integer minInv) {
         this.minInv = minInv;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 
     public String toString(){

@@ -64,7 +64,7 @@ public class MainScreenControllerr {
         theModel.addAttribute("user", user);
 
 
-        List<Part> partList = partService.listAll(partkeyword);
+        List<Part> partList = partService.findByUserId(user.getId());
         theModel.addAttribute("parts", partList);
         theModel.addAttribute("partkeyword", partkeyword);
 

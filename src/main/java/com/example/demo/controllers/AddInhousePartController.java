@@ -3,6 +3,8 @@ package com.example.demo.controllers;
 import com.example.demo.domain.InhousePart;
 import com.example.demo.domain.OutsourcedPart;
 import com.example.demo.domain.Part;
+import com.example.demo.domain.User;
+import com.example.demo.repositories.UserRepository;
 import com.example.demo.service.InhousePartService;
 import com.example.demo.service.InhousePartServiceImpl;
 import com.example.demo.service.PartService;
@@ -20,6 +22,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import com.example.demo.exceptions.InvalidInventoryException;
 
 import javax.validation.Valid;
+import java.security.Principal;
 
 /**
  *
@@ -32,6 +35,9 @@ public class AddInhousePartController {
     @Autowired
     private ApplicationContext context;
 
+    @Autowired
+    private UserRepository userRepository;
+
     @GetMapping("/showFormAddInPart")
     public String showFormAddInhousePart(Model theModel){
         Part part=new InhousePart();
@@ -40,7 +46,7 @@ public class AddInhousePartController {
     }
 
     @PostMapping("/showFormAddInPart")
-    public String submitForm(@Valid @ModelAttribute("inhousepart") InhousePart part, BindingResult bindingResult, Model theModel){
+    public String submitForm(@Valid @ModelAttribute("inhousepart") InhousePart part, BindingResult bindingResult, Model theModel, Principal principal){
         theModel.addAttribute("inhousepart",part);
         if(bindingResult.hasErrors()){
             return "InhousePartForm";
@@ -53,6 +59,14 @@ public class AddInhousePartController {
             InhousePartService repo=context.getBean(InhousePartServiceImpl.class);
             InhousePart op=repo.findById((int)part.getId());
             if(op!=null)part.setProducts(op.getProducts());
+
+            // get the username of the logged-in user
+            String loggedInUsername = principal.getName();
+            User user = userRepository.findByUsername(loggedInUsername);
+
+            // set the user for the part
+            part.setUser(user);
+
             repo.save(part);
             return "confirmationaddpart";
         }

@@ -18,4 +18,6 @@ public interface PartService {
     public void deleteById(int theId);
 
     public List<Part> listAll(String keyword);
+
+    public List<Part> findByUserId(Long userId);
 }

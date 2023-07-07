@@ -33,7 +33,7 @@ public class PartServiceImpl implements PartService{
     }
     public List<Part> listAll(String keyword){
         if(keyword !=null){
-            return partRepository.search(keyword);
+            return partRepository.findByNameContaining(keyword);
         }
         return (List<Part>) partRepository.findAll();
     }
@@ -55,11 +55,10 @@ public class PartServiceImpl implements PartService{
         return thePart;
     }
 
-    //@Override
-    //public void save(Part thePart) {
-    //       partRepository.save(thePart);
-//
-//  }
+    @Override
+    public List<Part> findByUserId(Long userId) {
+        return partRepository.findByUserId(userId);
+    }
 
     @Override
     public void deleteById(int theId) {

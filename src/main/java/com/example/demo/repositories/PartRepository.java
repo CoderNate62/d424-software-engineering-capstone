@@ -14,6 +14,7 @@ import java.util.List;
  *
  */
 public interface PartRepository extends CrudRepository <Part,Long> {
-    @Query("SELECT p FROM Part p WHERE p.name LIKE %?1%")
-    public List<Part> search(String keyword);
+    @Query("SELECT p FROM Part p WHERE p.user.id = ?1")
+    public List<Part> findByUserId(Long userId);
+    List<Part> findByNameContaining(String keyword);
 }

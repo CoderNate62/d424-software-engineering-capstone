@@ -19,6 +19,9 @@ public class User implements Serializable {
     @OneToMany(mappedBy = "user")
     private List<Product> products = new ArrayList<>();
 
+    @OneToMany(mappedBy = "user")
+    private List<Part> parts = new ArrayList<>();
+
     public User() {
     }
 
@@ -66,5 +69,13 @@ public class User implements Serializable {
 
     public void setProducts(List<Product> products) {
         this.products = products;
+    }
+
+    public List<Part> getParts() {
+        return parts;
+    }
+
+    public void setParts(List<Part> parts) {
+        this.parts = parts;
     }
 }
