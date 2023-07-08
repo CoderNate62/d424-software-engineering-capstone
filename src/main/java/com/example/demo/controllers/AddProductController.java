@@ -47,14 +47,18 @@ public class AddProductController {
     private Product product;
 
     @GetMapping("/showFormAddProduct")
-    public String showFormAddPart(Model theModel) {
-        theModel.addAttribute("parts", partService.findAll());
+    public String showFormAddPart(Model theModel, Principal principal) {
+
+        // get logged-in user
+        User user = userRepository.findByUsername(principal.getName());
+
+        theModel.addAttribute("parts", partService.findByUserId(user.getId()));
         product = new Product();
         product1=product;
         theModel.addAttribute("product", product);
 
         List<Part>availParts=new ArrayList<>();
-        for(Part p: partService.findAll()){
+        for(Part p: partService.findByUserId(user.getId())){
             if(!product.getParts().contains(p))availParts.add(p);
         }
         theModel.addAttribute("availparts",availParts);
@@ -66,20 +70,21 @@ public class AddProductController {
     public String submitForm(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model theModel, Principal principal) {
         theModel.addAttribute("product", product);
 
+        // get logged-in user
+        User user = userRepository.findByUsername(principal.getName());
+
         if(bindingResult.hasErrors()){
             Product product2=productService.findById((int)product.getId());
-            theModel.addAttribute("parts", partService.findAll());
+            theModel.addAttribute("parts", partService.findByUserId(user.getId()));
             List<Part>availParts=new ArrayList<>();
-            for(Part p: partService.findAll()){
+            for(Part p: partService.findByUserId(user.getId())){
                 if(!product2.getParts().contains(p))availParts.add(p);
             }
             theModel.addAttribute("availparts",availParts);
             theModel.addAttribute("assparts",product2.getParts());
             return "productForm";
         }
- //       theModel.addAttribute("assparts", assparts);
- //       this.product=product;
-//        product.getParts().addAll(assparts);
+
         else {
             ProductService repo = productService;
             if(product.getId()!=0) {
@@ -96,9 +101,6 @@ public class AddProductController {
                 product.setInv(0);
             }
 
-            // Get the user
-            User user = userRepository.findByUsername(principal.getName());
-
             // Set the user for the product
             product.setUser(user);
 
@@ -108,7 +110,11 @@ public class AddProductController {
     }
 
     @GetMapping("/showProductFormForUpdate")
-    public String showProductFormForUpdate(@RequestParam("productID") int theId, Model theModel) {
+    public String showProductFormForUpdate(@RequestParam("productID") int theId, Model theModel, Principal principal) {
+
+        // get logged-in user
+        User user = userRepository.findByUsername(principal.getName());
+
         Product theProduct = productService.findById(theId);
         product1=theProduct;
     //    this.product=product;
@@ -116,7 +122,7 @@ public class AddProductController {
         theModel.addAttribute("product", theProduct);
         theModel.addAttribute("assparts",theProduct.getParts());
         List<Part>availParts=new ArrayList<>();
-        for(Part p: partService.findAll()){
+        for(Part p: partService.findByUserId(user.getId())){
             if(!theProduct.getParts().contains(p))availParts.add(p);
         }
         theModel.addAttribute("availparts",availParts);
@@ -139,7 +145,11 @@ public class AddProductController {
     }
 
     @GetMapping("/associatepart")
-    public String associatePart(@Valid @RequestParam("partID") int theID, Model theModel){
+    public String associatePart(@Valid @RequestParam("partID") int theID, Model theModel, Principal principal){
+
+        // get logged-in user
+        User user = userRepository.findByUsername(principal.getName());
+
         product1.getParts().add(partService.findById(theID));
         partService.findById(theID).getProducts().add(product1);
         partService.save(partService.findById(theID));
@@ -148,7 +158,7 @@ public class AddProductController {
         theModel.addAttribute("product", product1);
         theModel.addAttribute("assparts",product1.getParts());
         List<Part>availParts=new ArrayList<>();
-        for(Part p: partService.findAll()){
+        for(Part p: partService.findByUserId(user.getId())){
             if(!product1.getParts().contains(p))availParts.add(p);
         }
         theModel.addAttribute("availparts",availParts);
@@ -156,7 +166,11 @@ public class AddProductController {
  //        return "confirmationassocpart";
 
     @GetMapping("/removepart")
-    public String removePart(@RequestParam("partID") int theID, Model theModel){
+    public String removePart(@RequestParam("partID") int theID, Model theModel, Principal principal){
+
+        // get logged-in user
+        User user = userRepository.findByUsername(principal.getName());
+
         product1.getParts().remove(partService.findById(theID));
         partService.findById(theID).getProducts().remove(product1);
         productService.save(product1);
@@ -164,7 +178,7 @@ public class AddProductController {
         theModel.addAttribute("product", product1);
         theModel.addAttribute("assparts",product1.getParts());
         List<Part>availParts=new ArrayList<>();
-        for(Part p: partService.findAll()){
+        for(Part p: partService.findByUserId(user.getId())){
             if(!product1.getParts().contains(p))availParts.add(p);
         }
         theModel.addAttribute("availparts",availParts);

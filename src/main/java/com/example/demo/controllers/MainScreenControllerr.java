@@ -86,51 +86,190 @@ public class MainScreenControllerr {
     }
 
     @GetMapping("/addSampleInventory")
-    public String addSampleInventoryAndRedirect(Principal principal) {
-        addSampleInventory(principal);
+    public String addSampleInventoryAndRedirect(@RequestParam String inventoryType, Principal principal) {
+        addSampleInventory(inventoryType, principal);
         return "redirect:/mainscreen";
     }
 
-    public void addSampleInventory(Principal principal) {
+    public void addSampleInventory(String inventoryType, Principal principal) {
         String loggedInUsername = principal.getName();
         User user = userRepository.findByUsername(loggedInUsername);
 
         if (partService.findByUserId(user.getId()).isEmpty() && productService.findByUserId(user.getId()).isEmpty()) {
-            // Create and save sample ingredients (parts)
-            Part espresso = new Part("Espresso", 1.0, 500, 1000, 100);
-            espresso.setUser(user);
-            Part milk = new Part("Milk", 0.5, 1000, 5000, 100);
-            milk.setUser(user);
-            Part whippedCream = new Part("Whipped Cream", 0.25, 200, 1000, 20);
-            whippedCream.setUser(user);
-            Part chocolateSyrup = new Part("Chocolate Syrup", 0.75, 300, 1000, 50);
-            chocolateSyrup.setUser(user);
-            Part caramelSyrup = new Part("Caramel Syrup", 0.75, 300, 1000, 50);
-            caramelSyrup.setUser(user);
+            switch(inventoryType) {
+                case "coffeeshop":
 
-            partService.save(espresso);
-            partService.save(milk);
-            partService.save(whippedCream);
-            partService.save(chocolateSyrup);
-            partService.save(caramelSyrup);
+                    // Add coffee shop inventory
 
-            // Create and save sample drinks (products)
-            Product americano = new Product("Americano", 3.0, 10);
-            americano.setUser(user);
-            Product cappuccino = new Product("Cappuccino", 4.0, 12);
-            cappuccino.setUser(user);
-            Product mocha = new Product("Mocha", 4.5, 8);
-            mocha.setUser(user);
-            Product hotChocolate = new Product("Hot Chocolate", 3.5, 15);
-            hotChocolate.setUser(user);
-            Product caramelLatte = new Product("Caramel Latte", 4.5, 10);
-            caramelLatte.setUser(user);
+                    // Sample coffee shop parts (ingredients)
 
-            productService.save(americano);
-            productService.save(cappuccino);
-            productService.save(mocha);
-            productService.save(hotChocolate);
-            productService.save(caramelLatte);
+                    Part espresso = new Part("Espresso", 1.0, 500, 1000, 100);
+                    espresso.setUser(user);
+                    Part milk = new Part("Milk", 0.5, 1000, 5000, 100);
+                    milk.setUser(user);
+                    Part whippedCream = new Part("Whipped Cream", 0.25, 200, 1000, 20);
+                    whippedCream.setUser(user);
+                    Part chocolateSyrup = new Part("Chocolate Syrup", 0.75, 300, 1000, 50);
+                    chocolateSyrup.setUser(user);
+                    Part caramelSyrup = new Part("Caramel Syrup", 0.75, 300, 1000, 50);
+                    caramelSyrup.setUser(user);
+
+                    partService.save(espresso);
+                    partService.save(milk);
+                    partService.save(whippedCream);
+                    partService.save(chocolateSyrup);
+                    partService.save(caramelSyrup);
+
+                    // Sample coffee drinks (products)
+
+                    Product americano = new Product("Americano", 3.0, 10);
+                    americano.setUser(user);
+                    Product cappuccino = new Product("Cappuccino", 4.0, 12);
+                    cappuccino.setUser(user);
+                    Product mocha = new Product("Mocha", 4.5, 8);
+                    mocha.setUser(user);
+                    Product hotChocolate = new Product("Hot Chocolate", 3.5, 15);
+                    hotChocolate.setUser(user);
+                    Product caramelLatte = new Product("Caramel Latte", 4.5, 10);
+                    caramelLatte.setUser(user);
+
+                    productService.save(americano);
+                    productService.save(cappuccino);
+                    productService.save(mocha);
+                    productService.save(hotChocolate);
+                    productService.save(caramelLatte);
+
+                    break;
+                case "restaurant":
+
+                    // Add restaurant inventory
+
+                    // Sample restaurant parts (ingredients)
+
+                    Part cheese = new Part("Cheese", 0.1, 500, 1000, 100);
+                    cheese.setUser(user);
+                    Part bun = new Part("Bun", 0.15, 1000, 5000, 100);
+                    bun.setUser(user);
+                    Part hamburger = new Part("Hamburger", 0.25, 200, 1000, 20);
+                    hamburger.setUser(user);
+                    Part pizzaDough = new Part("Pizza Dough", 0.75, 300, 1000, 50);
+                    pizzaDough.setUser(user);
+                    Part pepperoni = new Part("Pepperoni", 0.05, 300, 1000, 50);
+                    pepperoni.setUser(user);
+
+                    partService.save(cheese);
+                    partService.save(bun);
+                    partService.save(hamburger);
+                    partService.save(pizzaDough);
+                    partService.save(pepperoni);
+
+                    // Sample foods (products)
+
+                    Product cheeseburger = new Product("Cheeseburger", 6.0, 10);
+                    cheeseburger.setUser(user);
+                    Product fries = new Product("French Fries", 2.5, 12);
+                    fries.setUser(user);
+                    Product hamburgerNoCheese = new Product("Hamburger", 5.5, 8);
+                    hamburgerNoCheese.setUser(user);
+                    Product pizzaPepperoni = new Product("Pepperoni Pizza", 6.5, 15);
+                    pizzaPepperoni.setUser(user);
+                    Product pizzaCheese = new Product("Cheese Pizza", 5.7, 10);
+                    pizzaCheese.setUser(user);
+
+                    productService.save(cheeseburger);
+                    productService.save(fries);
+                    productService.save(hamburgerNoCheese);
+                    productService.save(pizzaPepperoni);
+                    productService.save(pizzaCheese);
+
+                    break;
+                case "bakery":
+
+                    // Add bakery inventory
+
+                    // Sample bakery parts (ingredients)
+
+                    Part flour = new Part("Flour", 0.1, 500, 1000, 100);
+                    flour.setUser(user);
+                    Part sugar = new Part("Sugar", 0.15, 1000, 5000, 100);
+                    sugar.setUser(user);
+                    Part butter = new Part("Butter", 0.25, 200, 1000, 20);
+                    butter.setUser(user);
+                    Part eggs = new Part("Eggs", 0.75, 300, 1000, 50);
+                    eggs.setUser(user);
+                    Part bakingPowder = new Part("Baking Powder", 0.12, 300, 1000, 50);
+                    bakingPowder.setUser(user);
+
+                    partService.save(flour);
+                    partService.save(sugar);
+                    partService.save(butter);
+                    partService.save(eggs);
+                    partService.save(bakingPowder);
+
+                    // Sample bakery items (products)
+
+                    Product bread = new Product("Bread", 3.0, 10);
+                    bread.setUser(user);
+                    Product cake = new Product("Cake", 6.5, 12);
+                    cake.setUser(user);
+                    Product cookies = new Product("Cookies", 5.0, 8);
+                    cookies.setUser(user);
+                    Product muffins = new Product("Muffins", 5.5, 15);
+                    muffins.setUser(user);
+                    Product pastry = new Product("Pastry", 6.0, 10);
+                    pastry.setUser(user);
+
+                    productService.save(bread);
+                    productService.save(cake);
+                    productService.save(cookies);
+                    productService.save(muffins);
+                    productService.save(pastry);
+
+                    break;
+                case "bar":
+
+                    // Add bar inventory
+
+                    // Sample bar parts (ingredients)
+
+                    Part vodka = new Part("Vodka", 0.15, 500, 1000, 100);
+                    vodka.setUser(user);
+                    Part rum  = new Part("Rum", 0.25, 1000, 5000, 100);
+                    rum.setUser(user);
+                    Part gin = new Part("Gin", 0.20, 200, 1000, 20);
+                    gin.setUser(user);
+                    Part tonicWater = new Part("Tonic Water", 0.20, 300, 1000, 50);
+                    tonicWater.setUser(user);
+                    Part lime = new Part("Lime", 0.10, 300, 1000, 50);
+                    lime.setUser(user);
+
+                    partService.save(vodka);
+                    partService.save(rum);
+                    partService.save(gin);
+                    partService.save(tonicWater);
+                    partService.save(lime);
+
+                    // Sample bar drinks (products)
+
+                    Product vodkaTonic = new Product("Vodka Tonic", 4.0, 10);
+                    vodkaTonic.setUser(user);
+                    Product ginTonic = new Product("Gin and Tonic", 4.5, 12);
+                    ginTonic.setUser(user);
+                    Product rumCoke = new Product("Rum and Coke", 5.0, 8);
+                    rumCoke.setUser(user);
+                    Product moscowMule = new Product("Moscow Mule", 5.5, 15);
+                    moscowMule.setUser(user);
+                    Product mojito = new Product("Mojito", 6.0, 10);
+                    mojito.setUser(user);
+
+                    productService.save(vodkaTonic);
+                    productService.save(ginTonic);
+                    productService.save(rumCoke);
+                    productService.save(moscowMule);
+                    productService.save(mojito);
+
+                    break;
+            }
         }
     }
 

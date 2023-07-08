@@ -11,7 +11,7 @@
 <!--    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />-->
 </head>
 <body>
-<h1>Drink ("Product") Details</h1>
+<h1>Product Details</h1>
 <form action="#" th:action="@{/showFormAddProduct}" th:object="${product}" method="POST"}>
     <!-- Add hidden form field to handle update -->
     <p><input type="hidden" th:field="*{id}"/></p>
@@ -38,7 +38,7 @@
 
 <table class="table table-bordered table-striped">
     <thead class="thead-dark">
-    <h2>Available Parts</h2>
+    <h2>Available Ingredients ("Parts")</h2>
     <tr>
         <th>Name</th>
         <th>Price</th>
@@ -57,7 +57,7 @@
     </form>
 </table>
     <table class="table table-bordered table-striped">
-        <h2>Associated Parts</h2>
+        <h2>Associated Ingredients ("Parts")</h2>
         <thead class="thead-dark">
         <tr>
             <th>Name</th>
