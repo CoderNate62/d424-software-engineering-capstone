@@ -5,6 +5,14 @@
     <link rel="stylesheet" type="text/css" href="/css/styles.css">
   </head>
   <body>
+  <div class="form-container">
+  <div class="title-container">
+    <h1>Simple Food & Beverage Inventory Management</h1>
+    <h2>Register Account</h2>
+  </div>
+  <hr>
+
+
   <form action="/register" method="post" th:object="${user}">
     <label for="username">Username:</label>
     <input type="text" id="username" name="username" th:field="*{username}">
@@ -14,4 +22,7 @@
     <input type="text" id="storeName" name="storeName" th:field="*{storeName}">
     <input type="submit" value="Register">
   </form>
+    <p th:text="${message}"></p>
+    <p>Already have an account? <a href="/login">Login here</a></p>    </div>
   </body>
+  </html>

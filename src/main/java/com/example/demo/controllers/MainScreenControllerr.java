@@ -86,19 +86,27 @@ public class MainScreenControllerr {
     }
 
     @GetMapping("/addSampleInventory")
-    public String addSampleInventoryAndRedirect() {
-        addSampleInventory();
+    public String addSampleInventoryAndRedirect(Principal principal) {
+        addSampleInventory(principal);
         return "redirect:/mainscreen";
     }
 
-    public void addSampleInventory() {
-        if (partService.listAll("").isEmpty() && productService.listAll("").isEmpty()) {
+    public void addSampleInventory(Principal principal) {
+        String loggedInUsername = principal.getName();
+        User user = userRepository.findByUsername(loggedInUsername);
+
+        if (partService.findByUserId(user.getId()).isEmpty() && productService.findByUserId(user.getId()).isEmpty()) {
             // Create and save sample ingredients (parts)
             Part espresso = new Part("Espresso", 1.0, 500, 1000, 100);
+            espresso.setUser(user);
             Part milk = new Part("Milk", 0.5, 1000, 5000, 100);
+            milk.setUser(user);
             Part whippedCream = new Part("Whipped Cream", 0.25, 200, 1000, 20);
+            whippedCream.setUser(user);
             Part chocolateSyrup = new Part("Chocolate Syrup", 0.75, 300, 1000, 50);
+            chocolateSyrup.setUser(user);
             Part caramelSyrup = new Part("Caramel Syrup", 0.75, 300, 1000, 50);
+            caramelSyrup.setUser(user);
 
             partService.save(espresso);
             partService.save(milk);
@@ -108,10 +116,15 @@ public class MainScreenControllerr {
 
             // Create and save sample drinks (products)
             Product americano = new Product("Americano", 3.0, 10);
+            americano.setUser(user);
             Product cappuccino = new Product("Cappuccino", 4.0, 12);
+            cappuccino.setUser(user);
             Product mocha = new Product("Mocha", 4.5, 8);
+            mocha.setUser(user);
             Product hotChocolate = new Product("Hot Chocolate", 3.5, 15);
+            hotChocolate.setUser(user);
             Product caramelLatte = new Product("Caramel Latte", 4.5, 10);
+            caramelLatte.setUser(user);
 
             productService.save(americano);
             productService.save(cappuccino);
@@ -120,6 +133,7 @@ public class MainScreenControllerr {
             productService.save(caramelLatte);
         }
     }
+
 
     @GetMapping("/buynow")
     public String buyNow(@RequestParam("productID") int productID, Model model) {
