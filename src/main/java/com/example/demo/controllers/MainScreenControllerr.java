@@ -2,12 +2,15 @@ package com.example.demo.controllers;
 
 import com.example.demo.domain.Part;
 import com.example.demo.domain.Product;
+import com.example.demo.domain.Sale;
 import com.example.demo.domain.User;
 import com.example.demo.repositories.PartRepository;
 import com.example.demo.repositories.ProductRepository;
 import com.example.demo.repositories.UserRepository;
 import com.example.demo.service.PartService;
 import com.example.demo.service.ProductService;
+import com.example.demo.service.SaleService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -16,7 +19,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import javax.annotation.PostConstruct;
+import java.math.BigDecimal;
 import java.security.Principal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -31,6 +36,7 @@ import java.util.Map;
  *
  */
 
+
 @Controller
 public class MainScreenControllerr {
     // private final PartRepository partRepository;
@@ -38,15 +44,15 @@ public class MainScreenControllerr {
 
     private PartService partService;
     private ProductService productService;
+    @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private SaleService saleService;
 
     private List<Part> theParts;
     private List<Product> theProducts;
 
- /*   public MainScreenControllerr(PartRepository partRepository, ProductRepository productRepository) {
-        this.partRepository = partRepository;
-        this.productRepository = productRepository;
-    }*/
+
 
     public MainScreenControllerr(PartService partService, ProductService productService, UserRepository userRepository) {
         this.partService = partService;
@@ -275,11 +281,25 @@ public class MainScreenControllerr {
 
 
     @GetMapping("/buynow")
-    public String buyNow(@RequestParam("productID") int productID, Model model) {
+    public String buyNow(@RequestParam("productID") int productID, Model model, Principal principal) {
         Product product = productService.findById(productID);
         if (product != null && product.getInv() > 0) {
             product.setInv(product.getInv() - 1);
             productService.save(product);
+
+            // get the user who made the sale
+            String loggedInUsername = principal.getName();
+            User user = userRepository.findByUsername(loggedInUsername);
+
+            // create and save the sale
+            Sale newSale = new Sale();
+            newSale.setProduct(product);
+            newSale.setUser(user);
+            newSale.setQuantity(1);
+            newSale.setSalePrice(BigDecimal.valueOf(product.getPrice()));
+            newSale.setSaleDateTime(LocalDateTime.now()); // record the sale time
+            saleService.saveSale(newSale);
+
             return "confirmation";
         }
         return "buyerror";
