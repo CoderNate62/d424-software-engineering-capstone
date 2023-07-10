@@ -2,7 +2,10 @@ package com.example.demo.service;
 
 import com.example.demo.domain.Part;
 import com.example.demo.domain.Product;
+import com.example.demo.domain.ProductPart;
 import com.example.demo.repositories.PartRepository;
+import com.example.demo.repositories.ProductPartRepository;
+import com.example.demo.repositories.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -19,12 +22,18 @@ import com.example.demo.exceptions.InvalidInventoryException; //Importing except
 
 @Service
 public class PartServiceImpl implements PartService{
+    @Autowired
         private PartRepository partRepository;
 
-        @Autowired
+    @Autowired
+    private ProductPartRepository productPartRepository;
 
+    private ProductRepository productRepository;
+
+        @Autowired
     public PartServiceImpl(PartRepository partRepository) {
         this.partRepository = partRepository;
+            this.productRepository = productRepository;
     }
 
     @Override
@@ -72,6 +81,19 @@ public class PartServiceImpl implements PartService{
             throw new InvalidInventoryException("Inventory should be between minimum and maximum inventory values.");
         }
         partRepository.save(thePart);
+    }
+
+    public void updateProductInv(Product product, int newInv) {
+        int quantityChange = product.getInv() - newInv;
+
+        for (ProductPart productPart : product.getProductParts()) {
+            int currentQuantity = productPart.getQuantity();
+            productPart.setQuantity(currentQuantity - quantityChange);
+            productPartRepository.save(productPart);
+        }
+
+        product.setInv(newInv);
+        productRepository.save(product);
     }
 
 

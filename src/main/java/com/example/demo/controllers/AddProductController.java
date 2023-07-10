@@ -2,12 +2,10 @@ package com.example.demo.controllers;
 
 import com.example.demo.domain.Part;
 import com.example.demo.domain.Product;
+import com.example.demo.domain.ProductPart;
 import com.example.demo.domain.User;
 import com.example.demo.repositories.UserRepository;
-import com.example.demo.service.PartService;
-import com.example.demo.service.PartServiceImpl;
-import com.example.demo.service.ProductService;
-import com.example.demo.service.ProductServiceImpl;
+import com.example.demo.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Controller;
@@ -42,6 +40,8 @@ public class AddProductController {
     private ProductService productService;
     @Autowired
     private PartService partService;
+    @Autowired
+    private ProductPartService productPartService;
     private List<Part> theParts;
     private static Product product1;
     private Product product;
@@ -92,7 +92,17 @@ public class AddProductController {
                 if(product.getInv()- product2.getInv()>0) {
                     for (Part p : product2.getParts()) {
                         int inv = p.getInv();
-                        p.setInv(inv - (product.getInv() - product2.getInv()));
+
+                        // Fetch the ProductPart relationship for this part
+                        ProductPart productPart = productPartService.findByProductIdAndPartId(product2.getId(), p.getId());
+                        if (productPart == null) {
+                            throw new RuntimeException("No ProductPart found for product id " + product2.getId() + " and part id " + p.getId());
+                        }
+
+                        // Subtract the correct amount from the part's inventory
+                        int quantityInProduct = productPart.getQuantity();
+                        int reductionInInventory = (product.getInv() - product2.getInv()) * quantityInProduct;
+                        p.setInv(inv - reductionInInventory);
                         partService.save(p);
                     }
                 }
@@ -144,26 +154,41 @@ public class AddProductController {
         return "confirmationdeleteproduct";
     }
 
-    @GetMapping("/associatepart")
-    public String associatePart(@Valid @RequestParam("partID") int theID, Model theModel, Principal principal){
+    @PostMapping("/associatepart")
+    public String associatePart(@Valid @RequestParam("partID") int theID, @RequestParam("quantity") int quantity, Model theModel, Principal principal){
 
         // get logged-in user
         User user = userRepository.findByUsername(principal.getName());
 
-        product1.getParts().add(partService.findById(theID));
-        partService.findById(theID).getProducts().add(product1);
-        partService.save(partService.findById(theID));
+        // find part by ID
+        Part part = partService.findById(theID);
+
+        // create and save product-part relationship
+        ProductPart productPart = new ProductPart(product1, part, quantity);
+        productPartService.save(productPart);
+
+        // associate product and part
+        product1.getParts().add(part);
+        part.getProducts().add(product1);
+
+        // save product and part
         productService.save(product1);
-        partService.save(partService.findById(theID));
-        theModel.addAttribute("product", product1);
-        theModel.addAttribute("assparts",product1.getParts());
+        partService.save(part);
+
+        // find and add available parts
         List<Part>availParts=new ArrayList<>();
         for(Part p: partService.findByUserId(user.getId())){
-            if(!product1.getParts().contains(p))availParts.add(p);
+            if(!product1.getParts().contains(p)) availParts.add(p);
         }
+
+        // add models to the view
+        theModel.addAttribute("product", product1);
+        theModel.addAttribute("assparts",product1.getParts());
         theModel.addAttribute("availparts",availParts);
-        return "productForm";}
- //        return "confirmationassocpart";
+
+        return "productForm";
+    }
+
 
     @GetMapping("/removepart")
     public String removePart(@RequestParam("partID") int theID, Model theModel, Principal principal){
@@ -183,6 +208,19 @@ public class AddProductController {
         }
         theModel.addAttribute("availparts",availParts);
         return "productForm";
+    }
+
+    @PostMapping("/updatepartquantity")
+    public String updatePartQuantity(@RequestParam("productID") Long productId, @RequestParam("partID") Long partId, @RequestParam("quantity") int quantity, Model theModel, Principal principal) {
+
+        // get logged-in user
+        User user = userRepository.findByUsername(principal.getName());
+
+        ProductPart productPart = productPartService.findByProductIdAndPartId(productId, partId);
+        productPart.setQuantity(quantity);
+        productPartService.save(productPart);
+
+        return "redirect:/showProductFormForUpdate?productID=" + productId;
     }
 
     @ExceptionHandler(InvalidInventoryException.class)

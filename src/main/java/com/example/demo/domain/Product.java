@@ -6,7 +6,9 @@ import com.example.demo.validators.ValidProductPrice;
 import javax.persistence.*;
 import javax.validation.constraints.Min;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -34,6 +36,9 @@ public class Product implements Serializable {
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
+
+    @OneToMany(mappedBy = "product")
+    private List<ProductPart> productParts = new ArrayList<>();
 
     public Product() {
     }
@@ -101,6 +106,14 @@ public class Product implements Serializable {
 
     public String toString(){
         return this.name;
+    }
+
+    public List<ProductPart> getProductParts() {
+        return productParts;
+    }
+
+    public void setProductParts(List<ProductPart> productParts) {
+        this.productParts = productParts;
     }
     @Override
     public boolean equals(Object o) {
