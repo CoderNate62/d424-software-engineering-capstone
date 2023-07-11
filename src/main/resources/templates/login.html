@@ -18,8 +18,9 @@
         <label for="password">Password:</label>
         <input type="password" id="password" name="password">
         <input type="submit" value="Log in">
+        <p th:if="${param.error}" class="error-message">Invalid username or password.</p>
     </form>
-    <p th:text="${message}"></p>
+    <p th:text="${message}" style="color:red; font-weight:bold;"></p>
     <p>Don't have an account? <a href="/register">Register here</a></p>
 </div>
 </body>

@@ -19,9 +19,17 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public User saveUser(User user) {
+    public boolean saveUser(User user) {
+        User existingUser = userRepository.findByUsername(user.getUsername());
+
+        if(existingUser != null) {
+            // User with the same username already exists
+            return false;
+        }
+
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-        return userRepository.save(user);
+        userRepository.save(user);
+        return true;
     }
 
     public User getCurrentUser() {

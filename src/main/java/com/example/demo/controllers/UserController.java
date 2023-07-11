@@ -9,6 +9,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class UserController {
@@ -35,15 +36,16 @@ public class UserController {
     }
 
     @PostMapping("/register")
-    public String registerNewUser(@ModelAttribute User user, Model model) {
-        User registeredUser = userService.saveUser(user);
-        System.out.println("Registered user: " + registeredUser.getUsername());
-        if (registeredUser != null) {
-            model.addAttribute("message", "User registered successfully. You can now log in.");
+    public String registerNewUser(@ModelAttribute User user, Model model, RedirectAttributes redirectAttributes) {
+        boolean isRegistrationSuccessful = userService.saveUser(user);
+
+        if (isRegistrationSuccessful) {
+            redirectAttributes.addFlashAttribute("message", "User registered successfully. You can now log in.");
+            return "redirect:/login";
         } else {
-            model.addAttribute("message", "Registration failed. Please try again.");
+            model.addAttribute("message", "Registration failed. Username is already taken.");
+            return "register";
         }
-        return "redirect:/login";
     }
 
 
