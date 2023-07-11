@@ -1,9 +1,6 @@
 package com.example.demo.controllers;
 
-import com.example.demo.domain.Part;
-import com.example.demo.domain.Product;
-import com.example.demo.domain.Sale;
-import com.example.demo.domain.User;
+import com.example.demo.domain.*;
 import com.example.demo.repositories.PartRepository;
 import com.example.demo.repositories.ProductRepository;
 import com.example.demo.repositories.UserRepository;
@@ -109,15 +106,15 @@ public class MainScreenControllerr {
 
                     // Sample coffee shop parts (ingredients)
 
-                    Part espresso = new Part("Espresso", 1.0, 500, 1000, 100);
+                    InhousePart espresso = new InhousePart("Espresso", 1.0, 500, 1000, 100);
                     espresso.setUser(user);
-                    Part milk = new Part("Milk", 0.5, 1000, 5000, 100);
+                    InhousePart milk = new InhousePart("Milk", 0.5, 1000, 5000, 100);
                     milk.setUser(user);
-                    Part whippedCream = new Part("Whipped Cream", 0.25, 200, 1000, 20);
+                    InhousePart whippedCream = new InhousePart("Whipped Cream", 0.25, 200, 1000, 20);
                     whippedCream.setUser(user);
-                    Part chocolateSyrup = new Part("Chocolate Syrup", 0.75, 300, 1000, 50);
+                    InhousePart chocolateSyrup = new InhousePart("Chocolate Syrup", 0.75, 300, 1000, 50);
                     chocolateSyrup.setUser(user);
-                    Part caramelSyrup = new Part("Caramel Syrup", 0.75, 300, 1000, 50);
+                    InhousePart caramelSyrup = new InhousePart("Caramel Syrup", 0.75, 300, 1000, 50);
                     caramelSyrup.setUser(user);
 
                     partService.save(espresso);
@@ -152,15 +149,15 @@ public class MainScreenControllerr {
 
                     // Sample restaurant parts (ingredients)
 
-                    Part cheese = new Part("Cheese", 0.1, 500, 1000, 100);
+                    InhousePart cheese = new InhousePart("Cheese", 0.1, 500, 1000, 100);
                     cheese.setUser(user);
-                    Part bun = new Part("Bun", 0.15, 1000, 5000, 100);
+                    InhousePart bun = new InhousePart("Bun", 0.15, 1000, 5000, 100);
                     bun.setUser(user);
-                    Part hamburger = new Part("Hamburger", 0.25, 200, 1000, 20);
+                    InhousePart hamburger = new InhousePart("Hamburger", 0.25, 200, 1000, 20);
                     hamburger.setUser(user);
-                    Part pizzaDough = new Part("Pizza Dough", 0.75, 300, 1000, 50);
+                    InhousePart pizzaDough = new InhousePart("Pizza Dough", 0.75, 300, 1000, 50);
                     pizzaDough.setUser(user);
-                    Part pepperoni = new Part("Pepperoni", 0.05, 300, 1000, 50);
+                    InhousePart pepperoni = new InhousePart("Pepperoni", 0.05, 300, 1000, 50);
                     pepperoni.setUser(user);
 
                     partService.save(cheese);
@@ -195,15 +192,15 @@ public class MainScreenControllerr {
 
                     // Sample bakery parts (ingredients)
 
-                    Part flour = new Part("Flour", 0.1, 500, 1000, 100);
+                    InhousePart flour = new InhousePart("Flour", 0.1, 500, 1000, 100);
                     flour.setUser(user);
-                    Part sugar = new Part("Sugar", 0.15, 1000, 5000, 100);
+                    InhousePart sugar = new InhousePart("Sugar", 0.15, 1000, 5000, 100);
                     sugar.setUser(user);
-                    Part butter = new Part("Butter", 0.25, 200, 1000, 20);
+                    InhousePart butter = new InhousePart("Butter", 0.25, 200, 1000, 20);
                     butter.setUser(user);
-                    Part eggs = new Part("Eggs", 0.75, 300, 1000, 50);
+                    InhousePart eggs = new InhousePart("Eggs", 0.75, 300, 1000, 50);
                     eggs.setUser(user);
-                    Part bakingPowder = new Part("Baking Powder", 0.12, 300, 1000, 50);
+                    InhousePart bakingPowder = new InhousePart("Baking Powder", 0.12, 300, 1000, 50);
                     bakingPowder.setUser(user);
 
                     partService.save(flour);
@@ -238,15 +235,15 @@ public class MainScreenControllerr {
 
                     // Sample bar parts (ingredients)
 
-                    Part vodka = new Part("Vodka", 0.15, 500, 1000, 100);
+                    InhousePart vodka = new InhousePart("Vodka", 0.15, 500, 1000, 100);
                     vodka.setUser(user);
-                    Part rum  = new Part("Rum", 0.25, 1000, 5000, 100);
+                    InhousePart rum  = new InhousePart("Rum", 0.25, 1000, 5000, 100);
                     rum.setUser(user);
-                    Part gin = new Part("Gin", 0.20, 200, 1000, 20);
+                    InhousePart gin = new InhousePart("Gin", 0.20, 200, 1000, 20);
                     gin.setUser(user);
-                    Part tonicWater = new Part("Tonic Water", 0.20, 300, 1000, 50);
+                    InhousePart tonicWater = new InhousePart("Tonic Water", 0.20, 300, 1000, 50);
                     tonicWater.setUser(user);
-                    Part lime = new Part("Lime", 0.10, 300, 1000, 50);
+                    InhousePart lime = new InhousePart("Lime", 0.10, 300, 1000, 50);
                     lime.setUser(user);
 
                     partService.save(vodka);

@@ -15,4 +15,8 @@ public class InhousePart extends Part{
 
     public InhousePart() {
     }
+
+    public InhousePart(String name, double price, int inv, Integer maxInv, Integer minInv) {
+        super(name, price, inv, maxInv, minInv);
+    }
 }

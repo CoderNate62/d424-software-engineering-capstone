@@ -41,7 +41,11 @@ public class AddPartController {
         String formtype;
         if(inhouse){
             InhousePart inhousePart=inhouserepo.findById(theId);
-            theModel.addAttribute("inhousePart",inhousePart);
+
+            // logging
+            System.out.println("InhousePart instance: " + inhousePart);
+
+            theModel.addAttribute("inhousepart",inhousePart);
             formtype="InhousePartForm";
         }
         else{
