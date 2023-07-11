@@ -76,13 +76,8 @@
         <td th:text="${tempPart.name}">1</td>
         <td th:text="${tempPart.price}">1</td>
         <td th:text="${tempPart.inv}">1</td>
-        <td>
-            <form th:action="@{/updatepartquantity(productID=${product.id},partID=${tempPart.id})}" method="post">
-                <label for="quantity">Ingredient Quantity for this Product:</label>
-                <input type="number" name="quantity" min="0" class="form-control" style="width:auto;" required>
-                <button type="submit" class="btn btn-primary btn-sm mb-3">Update Quantity</button>
-            </form>
-        </td>
+        <td th:each="productPart : ${productParts}" th:if="${productPart.part.id == tempPart.id}" th:text="${productPart.quantity}"></td>
+
         <td>
             <a th:href="@{/removepart(partID=${tempPart.id})}"  class="btn btn-primary btn-sm mb-3">Remove</a>
         </td>

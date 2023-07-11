@@ -49,6 +49,9 @@ public class AddProductController {
     @GetMapping("/showFormAddProduct")
     public String showFormAddPart(Model theModel, Principal principal) {
 
+        List<ProductPart> productParts = new ArrayList<>();
+        theModel.addAttribute("productParts", productParts);
+
         // get logged-in user
         User user = userRepository.findByUsername(principal.getName());
 
@@ -69,6 +72,7 @@ public class AddProductController {
     @PostMapping("/showFormAddProduct")
     public String submitForm(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model theModel, Principal principal) {
         theModel.addAttribute("product", product);
+
 
         // get logged-in user
         User user = userRepository.findByUsername(principal.getName());
@@ -121,6 +125,9 @@ public class AddProductController {
 
     @GetMapping("/showProductFormForUpdate")
     public String showProductFormForUpdate(@RequestParam("productID") int theId, Model theModel, Principal principal) {
+
+        List<ProductPart> productParts = productPartService.findByProductId((long) theId);
+        theModel.addAttribute("productParts", productParts);
 
         // get logged-in user
         User user = userRepository.findByUsername(principal.getName());
@@ -181,10 +188,15 @@ public class AddProductController {
             if(!product1.getParts().contains(p)) availParts.add(p);
         }
 
-        // add models to the view
-        theModel.addAttribute("product", product1);
-        theModel.addAttribute("assparts",product1.getParts());
+        // update assparts and productParts in the model
+        theModel.addAttribute("assparts", product1.getParts());
+        theModel.addAttribute("productParts", productPartService.findByProductId(product1.getId()));
+
+        // add availparts to the model
         theModel.addAttribute("availparts",availParts);
+
+        // add product to the model
+        theModel.addAttribute("product", product1);
 
         return "productForm";
     }
