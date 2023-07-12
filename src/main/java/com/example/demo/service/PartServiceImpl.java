@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+
 import com.example.demo.exceptions.InvalidInventoryException; //Importing exceptions, specifically for Min/Max inventory
 
 /**
@@ -94,6 +96,17 @@ public class PartServiceImpl implements PartService{
 
         product.setInv(newInv);
         productRepository.save(product);
+    }
+
+    @Override
+    public List<Part> findByUserIdAndKeyword(Long userId, String keyword) {
+        List<Part> parts = partRepository.findByUserId(userId);
+        if(keyword != null && !keyword.isEmpty()) {
+            parts = parts.stream()
+                    .filter(part -> part.getName().toLowerCase().contains(keyword.toLowerCase()))
+                    .collect(Collectors.toList());
+        }
+        return parts;
     }
 
 

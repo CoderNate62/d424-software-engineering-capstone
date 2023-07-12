@@ -22,4 +22,6 @@ public interface PartService {
     public List<Part> findByUserId(Long userId);
 
     void updateProductInv(Product product, int newInv);
+
+    public List<Part> findByUserIdAndKeyword(Long userId, String keyword);
 }

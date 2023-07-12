@@ -5,6 +5,7 @@ import com.example.demo.domain.Product;
 import com.example.demo.domain.ProductPart;
 import com.example.demo.domain.User;
 import com.example.demo.repositories.UserRepository;
+import com.example.demo.repositories.ProductPartRepository;
 import com.example.demo.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
@@ -42,6 +43,8 @@ public class AddProductController {
     private PartService partService;
     @Autowired
     private ProductPartService productPartService;
+    @Autowired
+    private ProductPartRepository productPartRepository;
     private List<Part> theParts;
     private static Product product1;
     private Product product;
@@ -208,6 +211,9 @@ public class AddProductController {
         // get logged-in user
         User user = userRepository.findByUsername(principal.getName());
 
+        ProductPart productPart = productPartRepository.findByProductIdAndPartId(product1.getId(), partService.findById(theID).getId());
+        productPartRepository.delete(productPart);
+
         product1.getParts().remove(partService.findById(theID));
         partService.findById(theID).getProducts().remove(product1);
         productService.save(product1);
@@ -219,7 +225,7 @@ public class AddProductController {
             if(!product1.getParts().contains(p))availParts.add(p);
         }
         theModel.addAttribute("availparts",availParts);
-        return "productForm";
+        return "redirect:/showProductFormForUpdate?productID=" + product1.getId();
     }
 
     @PostMapping("/updatepartquantity")

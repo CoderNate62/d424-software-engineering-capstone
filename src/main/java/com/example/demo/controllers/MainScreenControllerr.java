@@ -67,11 +67,11 @@ public class MainScreenControllerr {
         theModel.addAttribute("user", user);
 
 
-        List<Part> partList = partService.findByUserId(user.getId());
+        List<Part> partList = partService.findByUserIdAndKeyword(user.getId(), partkeyword);
         theModel.addAttribute("parts", partList);
         theModel.addAttribute("partkeyword", partkeyword);
 
-        List<Product> productList = productService.findByUserId(user.getId());
+        List<Product> productList = productService.findByUserIdAndKeyword(user.getId(), productkeyword);
         theModel.addAttribute("products", productList);
         theModel.addAttribute("productkeyword", productkeyword);
         return "mainscreen";

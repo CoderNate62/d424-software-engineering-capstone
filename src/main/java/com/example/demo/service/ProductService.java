@@ -19,4 +19,6 @@ public interface ProductService {
     public List<Product> listAll(String keyword);
     public List<Product> findByUserId(Long userId);
 
+    public List<Product> findByUserIdAndKeyword(Long userId, String keyword);
+
 }
