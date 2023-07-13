@@ -17,7 +17,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     protected void configure(HttpSecurity http) throws Exception {
         http
                 .authorizeRequests()
-                .antMatchers("/register", "/process_register", "/h2-console/**").permitAll() // allow anonymous access to /register, /process_register and /h2-console/**
+                .antMatchers("/favicon.ico","/register", "/process_register", "/h2-console/**").permitAll() // allow anonymous access to /register, /process_register and /h2-console/**
                 .anyRequest().authenticated() // all other requests require authentication
                 .and()
                 .formLogin()

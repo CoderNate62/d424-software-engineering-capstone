@@ -2,17 +2,16 @@
   <!DOCTYPE html>
   <html lang="en">
   <head>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="stylesheet" type="text/css" href="/css/styles.css">
   </head>
   <body>
   <div class="form-container">
   <div class="title-container">
-    <h1>Simple Food & Beverage Inventory Management</h1>
-    <h2>Register Account</h2>
+    <h1><img src="images/tray.png" height="40" width="40" style="margin-right: 10px; vertical-align: bottom;"/>Simple Food & Beverage Inventory Management<img src="images/tray.png" height="40" width="40" style="margin-left: 10px; vertical-align: bottom;"/></h1>
+    <hr>
+    <h2><img src="/images/adduser.png" height="28" width="28" style="margin-right: 8px; vertical-align: bottom;"/>Create Account</h2>
   </div>
-  <hr>
-
-
   <form action="/register" method="post" th:object="${user}">
     <label for="username">Username:</label>
     <input type="text" id="username" name="username" th:field="*{username}">

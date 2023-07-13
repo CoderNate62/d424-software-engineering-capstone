@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta charset="UTF-8">
 
     <!-- Required meta tags -->
@@ -19,13 +20,17 @@
 
 <div class="container">
     <nav class="navbar navbar-light bg-light justify-content-between">
-        <a class="navbar-brand"><h1 th:text="${user.storeName}">Store</h1></a>
+        <a class="navbar-brand">
+            <img src="/images/restaurant.png" alt="Logo" height="56" width="56" style="margin-right: 20px; vertical-align: bottom;"/>
+            <h1 style="display: inline-block;" th:text="${user.storeName}">Store</h1>
+            <img src="/images/restaurant.png" alt="Logo" height="56" width="56" style="margin-left: 20px; vertical-align: bottom;"/>
+        </a>
         <form class="form-inline" th:action="@{/logout}" method="post">
             <button class="btn btn-outline-danger my-2 my-sm-0" type="submit">Logout</button>
         </form>
     </nav>
     <hr>
-    <h2>Ingredients (i.e. "Parts")</h2>
+    <h2><img src="/images/ingredient.png" height="40" width="40" style="margin-right: 15px;"/>Ingredients (i.e. "Parts")</h2>
     <form th:action="@{/mainscreen}">
         Filter: <input type="text" name="partkeyword" id="partkeyword" size="50" th:value="${partkeyword}" required />
         &nbsp;
@@ -57,7 +62,7 @@
         </tr>
         </tbody>
     </table>
-    <h2>Products for Sale (Food/Drinks)</h2>
+    <h2><img src="/images/meal.png" height="40" width="40" style="margin-right: 15px;"/>Products for Sale (Food/Drinks)</h2>
     <form th:action="@{/mainscreen}">
         Filter: <input type="text" name="productkeyword" id="productkeyword" size="50" th:value="${productkeyword}" required />
         &nbsp;
