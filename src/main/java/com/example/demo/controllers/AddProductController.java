@@ -14,6 +14,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpSession;
 import javax.validation.Valid;
 import java.security.Principal;
 import java.util.ArrayList;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import com.example.demo.exceptions.InvalidInventoryException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 
 /**
@@ -45,6 +47,8 @@ public class AddProductController {
     private ProductPartService productPartService;
     @Autowired
     private ProductPartRepository productPartRepository;
+    @Autowired
+    private HttpSession session;
     private List<Part> theParts;
     private static Product product1;
     private Product product;
@@ -73,7 +77,7 @@ public class AddProductController {
     }
 
     @PostMapping("/showFormAddProduct")
-    public String submitForm(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model theModel, Principal principal) {
+    public String submitForm(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model theModel, Principal principal, RedirectAttributes redirectAttributes) {
         theModel.addAttribute("product", product);
 
 
@@ -94,6 +98,16 @@ public class AddProductController {
 
         else {
             ProductService repo = productService;
+
+            // Set the user for the product
+            product.setUser(user);
+
+            productService.save(product);
+
+            // Add product id to the flash attributes
+            redirectAttributes.addFlashAttribute("productId", product.getId());
+            redirectAttributes.addFlashAttribute("productName", product.getName());
+
             if(product.getId()!=0) {
                 Product product2 = repo.findById((int) product.getId());
                 if(product.getInv()- product2.getInv()>0) {
@@ -125,6 +139,102 @@ public class AddProductController {
             return "confirmationaddproduct";
         }
     }
+
+    @GetMapping("/showFormEditProduct")
+    public String showFormEditPart(Model theModel, Principal principal) {
+
+        List<ProductPart> productParts = new ArrayList<>();
+        theModel.addAttribute("productParts", productParts);
+
+        // get logged-in user
+        User user = userRepository.findByUsername(principal.getName());
+
+        theModel.addAttribute("parts", partService.findByUserId(user.getId()));
+        product = new Product();
+        product1=product;
+        theModel.addAttribute("product", product);
+
+        List<Part>availParts=new ArrayList<>();
+        for(Part p: partService.findByUserId(user.getId())){
+            if(!product.getParts().contains(p))availParts.add(p);
+        }
+        theModel.addAttribute("availparts",availParts);
+        theModel.addAttribute("assparts",product.getParts());
+        return "productForm";
+    }
+
+    @PostMapping("/showFormEditProduct")
+    public String submitEditForm(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model theModel, Principal principal, RedirectAttributes redirectAttributes) {
+        theModel.addAttribute("product", product);
+
+
+        // get logged-in user
+        User user = userRepository.findByUsername(principal.getName());
+
+        if(bindingResult.hasErrors()){
+            Product product2=productService.findById((int)product.getId());
+            theModel.addAttribute("parts", partService.findByUserId(user.getId()));
+            List<Part>availParts=new ArrayList<>();
+            for(Part p: partService.findByUserId(user.getId())){
+                if(!product2.getParts().contains(p))availParts.add(p);
+            }
+            theModel.addAttribute("availparts",availParts);
+            theModel.addAttribute("assparts",product2.getParts());
+            return "productForm";
+        }
+
+        else {
+            ProductService repo = productService;
+
+            // Set the user for the product
+            product.setUser(user);
+
+            productService.save(product);
+
+            // Add product id to the flash attributes
+            redirectAttributes.addFlashAttribute("productId", product.getId());
+            redirectAttributes.addFlashAttribute("productName", product.getName());
+
+            if(product.getId()!=0) {
+                Product product2 = repo.findById((int) product.getId());
+                if(product.getInv()- product2.getInv()>0) {
+                    for (Part p : product2.getParts()) {
+                        int inv = p.getInv();
+
+                        // Fetch the ProductPart relationship for this part
+                        ProductPart productPart = productPartService.findByProductIdAndPartId(product2.getId(), p.getId());
+                        if (productPart == null) {
+                            throw new RuntimeException("No ProductPart found for product id " + product2.getId() + " and part id " + p.getId());
+                        }
+
+                        // Subtract the correct amount from the part's inventory
+                        int quantityInProduct = productPart.getQuantity();
+                        int reductionInInventory = (product.getInv() - product2.getInv()) * quantityInProduct;
+                        p.setInv(inv - reductionInInventory);
+                        partService.save(p);
+                    }
+                }
+            }
+            else{
+                product.setInv(0);
+            }
+
+            // Set the user for the product
+            product.setUser(user);
+
+            productService.save(product);
+            return "confirmationeditproduct";
+        }
+    }
+
+    @GetMapping("/step1")
+    public String showFormForAddStep1(Model theModel) {
+        Product theProduct = new Product();
+        theModel.addAttribute("product", theProduct);
+        return "productFormAdd1";
+    }
+
+
 
     @GetMapping("/showProductFormForUpdate")
     public String showProductFormForUpdate(@RequestParam("productID") int theId, Model theModel, Principal principal) {

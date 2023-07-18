@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <meta charset="UTF-8">
@@ -10,7 +10,9 @@
     <title>Error</title>
 </head>
 <body>
+<div class="container">
     <h1><img src="images/error.png" height="48" width="48" style="margin-right: 15px;"/>We're sorry, but your purchase could not be completed.</h1>
     <div><a th:href="@{/mainscreen}" class="btn btn-primary btn-sm mb-3">Back to Main Screen</a></div>
+</div>
 </body>
 </html>

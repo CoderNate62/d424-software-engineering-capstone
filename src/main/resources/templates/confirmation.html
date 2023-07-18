@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <!-- Bootstrap CSS -->
@@ -10,7 +10,9 @@
     <title>Confirmation</title>
 </head>
 <body>
+<div class="container">
     <h1><img src="images/order.png" height="48" width="48" style="margin-right: 15px;"/>Your purchase was successful!</h1>
     <div><a th:href="@{/mainscreen}" class="btn btn-primary btn-sm mb-3">Back to Main Screen</a></div>
+</div>
 </body>
 </html>

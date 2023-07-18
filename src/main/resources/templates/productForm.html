@@ -13,7 +13,7 @@
 <body>
 <div class="container">
 <h1><img src="images/meal.png" height="48" width="48" style="margin-right: 15px;"/>Product Details</h1>
-<form action="#" th:action="@{/showFormAddProduct}" th:object="${product}" method="POST">
+<form action="#" th:action="@{/showFormEditProduct}" th:object="${product}" method="POST">
     <!-- Add hidden form field to handle update -->
     <p><input type="hidden" th:field="*{id}"/></p>
     <div class="form-group row">
