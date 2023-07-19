@@ -88,6 +88,17 @@ public class MainScreenControllerr {
         return "about";
     }
 
+    @GetMapping("/reports")
+    public String showReportPage(Model model, Principal principal) {
+        // get the username of the logged-in user
+        if (principal != null) {
+            String loggedInUsername = principal.getName();
+            User user = userRepository.findByUsername(loggedInUsername);
+            model.addAttribute("user", user);
+        }
+        return "reports";
+    }
+
     @GetMapping("/addSampleInventory")
     public String addSampleInventoryAndRedirect(@RequestParam String inventoryType, Principal principal) {
         addSampleInventory(inventoryType, principal);

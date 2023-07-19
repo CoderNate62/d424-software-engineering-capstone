@@ -103,6 +103,9 @@
         <div>
             <a class="btn btn-primary" th:href="@{/about}" role="button" th:text="'About ' + ${user.storeName}">About this store</a>
         </div>
+        <div class="mx-auto">
+            <a class="btn btn-primary" th:href="@{/reports}" role="button">Reports</a>
+        </div>
         <div>
             Only if all inventory is zero:
             <a id="sampleInventoryButton" class="btn btn-primary" role="button">Add Sample Inventory</a>
@@ -133,10 +136,9 @@
                     });
                 });
             </script>
-
-
         </div>
     </nav>
+
 
 </div>
 </body>

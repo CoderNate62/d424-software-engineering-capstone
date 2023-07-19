@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta charset="UTF-8">
+
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+
+  <title>Example Weekly Report</title>
+  <style>
+    table, th, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 5px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div>
+    <h1>Weekly Sales Report - EXAMPLE ONLY</h1>
+    <p>Example data used for display purposes only.</p>
+  </div>
+  <div class="mt-4">
+    <p><b>Report Start Time:</b> <span>2023-07-13T00:00</span></p>
+    <p><b>Report End Time:</b> <span>2023-07-20T00:00</span></p>
+    <p><b>Total Quantity Sold:</b> <span>105</span></p>
+    <p><b>Total Dollar Sales:</b> <span>629.4</span></p>
+  </div>
+  <div class="mt-4">
+    <h2>Sales Details for the Week:</h2>
+    <!-- additional items added -->
+    <table>
+      <tr>
+        <th>Product Name</th>
+        <th>Quantity Sold</th>
+        <th>Sales in Dollars</th>
+      </tr>
+      <tr>
+        <td>Hamburger</td>
+        <td>21</td>
+        <td>115.5</td>
+      </tr>
+      <tr>
+        <td>Pepperoni Pizza</td>
+        <td>14</td>
+        <td>91.0</td>
+      </tr>
+      <tr>
+        <td>Cheese Pizza</td>
+        <td>14</td>
+        <td>79.8</td>
+      </tr>
+      <tr>
+        <td>Cheeseburger</td>
+        <td>21</td>
+        <td>126.0</td>
+      </tr>
+      <tr>
+        <td>French Fries</td>
+        <td>14</td>
+        <td>35.0</td>
+      </tr>
+      <tr>
+        <td>Chicken Sandwich</td>
+        <td>14</td>
+        <td>91.0</td>
+      </tr>
+      <tr>
+        <td>Caesar Salad</td>
+        <td>7</td>
+        <td>84.0</td>
+      </tr>
+    </table>
+  </div>
+  <div class="mt-4">
+    <h2>Parts (Ingredients) Used in This Week's Sold Items:</h2>
+    <table>
+      <tr>
+        <th>Part Name</th>
+        <th>Quantity Used</th>
+      </tr>
+      <tr>
+        <td>Cheese</td>
+        <td>203</td>
+      </tr>
+      <tr>
+        <td>Bun</td>
+        <td>112</td>
+      </tr>
+      <tr>
+        <td>Hamburger</td>
+        <td>42</td>
+      </tr>
+      <tr>
+        <td>Pizza Dough</td>
+        <td>42</td>
+      </tr>
+      <tr>
+        <td>Pepperoni</td>
+        <td>140</td>
+      </tr>
+      <tr>
+        <td>Chicken</td>
+        <td>42</td>
+      </tr>
+      <tr>
+        <td>Lettuce</td>
+        <td>70</td>
+      </tr>
+      <tr>
+        <td>Salad Dressing</td>
+        <td>14</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="mt-4">
+    <h3>Previous 10 Weeks Sales:</h3>
+    <table>
+      <tr>
+        <th>Week Start</th>
+        <th>Total Quantity Sold</th>
+        <th>Total Sales in Dollars</th>
+      </tr>
+      <tr>
+        <td>2023-07-13</td>
+        <td>105</td>
+        <td>629.4</td>
+      </tr>
+      <tr>
+        <td>2023-07-06</td>
+        <td>98</td>
+        <td>588.2</td>
+      </tr>
+      <tr>
+        <td>2023-06-29</td>
+        <td>92</td>
+        <td>552.8</td>
+      </tr>
+      <tr>
+        <td>2023-06-22</td>
+        <td>87</td>
+        <td>522.6</td>
+      </tr>
+      <tr>
+        <td>2023-06-15</td>
+        <td>81</td>
+        <td>486.6</td>
+      </tr>
+      <tr>
+        <td>2023-06-08</td>
+        <td>76</td>
+        <td>456.4</td>
+      </tr>
+      <tr>
+        <td>2023-06-01</td>
+        <td>70</td>
+        <td>420.0</td>
+      </tr>
+      <tr>
+        <td>2023-05-25</td>
+        <td>65</td>
+        <td>390.0</td>
+      </tr>
+      <tr>
+        <td>2023-05-18</td>
+        <td>60</td>
+        <td>360.0</td>
+      </tr>
+      <tr>
+        <td>2023-05-11</td>
+        <td>55</td>
+        <td>330.0</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="mt-4">
+    <a class="btn btn-secondary mb-3" role="button" href="/report/weekly">Back to Real Weekly Report</a>
+    <a class="btn btn-secondary mb-3" role="button" href="/reports">Back to Reports Page</a>
+    <a class="btn btn-secondary mb-3" role="button" href="/mainscreen">Back to Main Screen</a>
+  </div>
+</div>
+</body>
+</html>

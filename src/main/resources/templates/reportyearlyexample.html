@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta charset="UTF-8">
+
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+
+  <title>Yearly Report</title>
+  <style>
+    table, th, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 5px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div>
+      <h1>Yearly Sales Report - EXAMPLE ONLY</h1>
+      <p>Example data used for display purposes only.</p>
+    </div>
+    <div class="mt-4">
+      <p><b>Report Start Time:</b> <span>2023-01-01T00:00</span></p>
+      <p><b>Report End Time:</b> <span>2023-12-31T23:59</span></p>
+      <p><b>Total Quantity Sold:</b> <span>7560</span></p>
+      <p><b>Total Dollar Sales:</b> <span>44800.0</span></p>
+    </div>
+    <div class="mt-4">
+      <h2>Sales Details for This Year:</h2>
+      <table>
+        <tr>
+          <th>Product Name</th>
+          <th>Quantity Sold</th>
+          <th>Sales in Dollars</th>
+        </tr>
+        <tr>
+          <td>Hamburger</td>
+          <td>1200</td>
+          <td>7200.0</td>
+        </tr>
+        <tr>
+          <td>Pepperoni Pizza</td>
+          <td>960</td>
+          <td>6240.0</td>
+        </tr>
+        <tr>
+          <td>Cheese Pizza</td>
+          <td>1080</td>
+          <td>6480.0</td>
+        </tr>
+        <tr>
+          <td>Cheeseburger</td>
+          <td>1320</td>
+          <td>7920.0</td>
+        </tr>
+        <tr>
+          <td>French Fries</td>
+          <td>1440</td>
+          <td>3600.0</td>
+        </tr>
+        <tr>
+          <td>Chicken Sandwich</td>
+          <td>960</td>
+          <td>5760.0</td>
+        </tr>
+        <tr>
+          <td>Caesar Salad</td>
+          <td>600</td>
+          <td>7200.0</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="mt-4">
+      <h2>Parts (Ingredients) Used in This Year's Sold Items:</h2>
+      <table>
+        <tr>
+          <th>Part Name</th>
+          <th>Quantity Used</th>
+        </tr>
+        <tr>
+          <td>Cheese</td>
+          <td>8400</td>
+        </tr>
+        <tr>
+          <td>Bun</td>
+          <td>5280</td>
+        </tr>
+        <tr>
+          <td>Hamburger</td>
+          <td>3600</td>
+        </tr>
+        <tr>
+          <td>Pizza Dough</td>
+          <td>4080</td>
+        </tr>
+        <tr>
+          <td>Pepperoni</td>
+          <td>1920</td>
+        </tr>
+        <tr>
+          <td>Chicken</td>
+          <td>2880</td>
+        </tr>
+        <tr>
+          <td>Lettuce</td>
+          <td>1680</td>
+        </tr>
+        <tr>
+          <td>Salad Dressing</td>
+          <td>1200</td>
+        </tr>
+      </table>
+    </div>
+
+  <div class="mt-4">
+    <h3>Previous 10 Years Sales:</h3>
+    <table>
+      <tr>
+        <th>Year Starting Date</th>
+        <th>Total Quantity Sold</th>
+        <th>Total Sales in Dollars</th>
+      </tr>
+      <tr th:each="report : ${lastTenYearsReports}">
+        <td th:text="${report.startTime.toLocalDate()}"></td>
+        <td th:text="${report.totalQuantitySold}"></td>
+        <td th:text="${report.totalSales}"></td>
+      </tr>
+    </table>
+  </div>
+
+    <div class="mt-4">
+      <h3>Previous 10 Years Sales:</h3>
+      <table>
+        <tr>
+          <th>Year Starting Date</th>
+          <th>Total Quantity Sold</th>
+          <th>Total Sales in Dollars</th>
+        </tr>
+        <tr>
+          <td>2023-01-01</td>
+          <td>7560</td>
+          <td>44800.0</td>
+        </tr>
+        <tr>
+          <td>2022-01-01</td>
+          <td>7200</td>
+          <td>52600.0</td>
+        </tr>
+        <tr>
+          <td>2021-01-01</td>
+          <td>7320</td>
+          <td>43440.0</td>
+        </tr>
+        <tr>
+          <td>2020-01-01</td>
+          <td>7440</td>
+          <td>43920.0</td>
+        </tr>
+        <tr>
+          <td>2019-01-01</td>
+          <td>7200</td>
+          <td>41600.0</td>
+        </tr>
+        <tr>
+          <td>2018-01-01</td>
+          <td>7080</td>
+          <td>40880.0</td>
+        </tr>
+        <tr>
+          <td>2017-01-01</td>
+          <td>7320</td>
+          <td>38440.0</td>
+        </tr>
+        <tr>
+          <td>2016-01-01</td>
+          <td>7560</td>
+          <td>34640.0</td>
+        </tr>
+        <tr>
+          <td>2015-01-01</td>
+          <td>7200</td>
+          <td>32600.0</td>
+        </tr>
+        <tr>
+          <td>2014-01-01</td>
+          <td>7320</td>
+          <td>21440.0</td>
+        </tr>
+      </table>
+    </div>
+
+  <div class="mt-4">
+    <a class="btn btn-secondary mb-3" role="button" href="/report/yearly">Back to Real Yearly Report</a>
+    <a class="btn btn-secondary mb-3" role="button" href="/reports">Back to Reports Page</a>
+    <a class="btn btn-secondary mb-3" role="button" href="/mainscreen">Back to Main Screen</a>
+  </div>
+</div>
+</body>
+</html>
