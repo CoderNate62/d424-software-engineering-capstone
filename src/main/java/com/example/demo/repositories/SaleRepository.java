@@ -12,6 +12,8 @@ import java.util.List;
 
 public interface SaleRepository extends JpaRepository<Sale, Long> {
 
+    boolean existsByProduct_Id(Long productId);
+
     // Find all sales within a specific date range
     @Query("SELECT s FROM Sale s WHERE s.saleDateTime BETWEEN :startDate AND :endDate")
     List<Sale> findAllBetweenDates(@Param("startDate") LocalDateTime startDate, @Param("endDate") LocalDateTime endDate);
@@ -22,5 +24,8 @@ public interface SaleRepository extends JpaRepository<Sale, Long> {
 
     // Find all sales within a specific date range for a specific user
     List<Sale> findAllBySaleDateTimeBetweenAndUser(LocalDateTime start, LocalDateTime end, User user);
+
+    // Find all sales for a specific product
+    List<Sale> findAllByProduct_Id(Long productId);
 }
 

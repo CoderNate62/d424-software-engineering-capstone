@@ -23,6 +23,7 @@ import java.util.stream.StreamSupport;
 @Service
 public class SaleServiceImpl implements SaleService {
 
+    @Autowired
     private final SaleRepository saleRepository;
     private final ProductRepository productRepository;
     @Autowired
@@ -51,6 +52,14 @@ public class SaleServiceImpl implements SaleService {
     @Transactional
     public Sale saveSale(Sale sale) {
         return saleRepository.save(sale);
+    }
+
+    @Override
+    public boolean productHasSales(Long productId) {
+        // Check SaleRepository to see if there are sales for this product. True or False.
+
+        List<Sale> sales = saleRepository.findAllByProduct_Id(productId);
+        return !sales.isEmpty();
     }
 
 

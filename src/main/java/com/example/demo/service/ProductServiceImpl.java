@@ -7,6 +7,7 @@ import com.example.demo.repositories.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import javax.transaction.Transactional;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -56,12 +57,14 @@ public class ProductServiceImpl implements ProductService{
         return theProduct;
     }
 
+    @Transactional
     @Override
     public void save(Product theProduct) {
         productRepository.save(theProduct);
 
     }
 
+    @Transactional
     @Override
     public void deleteById(int theId) {
         Long theIdl=(long)theId;

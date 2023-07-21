@@ -14,6 +14,7 @@ public interface SaleService {
     List<Sale> getAllSales();
     Sale getSaleById(Long id);
     Sale saveSale(Sale sale);
+    boolean productHasSales(Long productId);
 
     Report getDailySalesReport(LocalDate date, Principal principal);
     Report getWeeklySalesReport(LocalDate weekStart, Principal principal);

@@ -15,6 +15,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpSession;
+import javax.transaction.Transactional;
 import javax.validation.Valid;
 import java.security.Principal;
 import java.util.ArrayList;
@@ -41,6 +42,8 @@ public class AddProductController {
     private UserRepository userRepository;
     @Autowired
     private ProductService productService;
+    @Autowired
+    private SaleService saleService;
     @Autowired
     private PartService partService;
     @Autowired
@@ -260,18 +263,27 @@ public class AddProductController {
         return "productForm";
     }
 
+    @Transactional
     @GetMapping("/deleteproduct")
     public String deleteProduct(@RequestParam("productID") int theId, Model theModel) {
-        Product product2=productService.findById(theId);
-        for(Part part:product2.getParts()){
-            part.getProducts().remove(product2);
-            partService.save(part);
-        }
-        product2.getParts().removeAll(product2.getParts());
-        productService.save(product2);
-        productService.deleteById(theId);
+        // Convert theId to Long as the productHasSales method expects a Long.
+        Long productId = Long.valueOf(theId);
 
-        return "confirmationdeleteproduct";
+        if (saleService.productHasSales(productId)) {
+            theModel.addAttribute("errorMessage", "Cannot delete product because it has associated sales.");
+            return "deleteproducterrorsales";
+        } else {
+            Product product2 = productService.findById(theId);
+            for (Part part : product2.getParts()) {
+                part.getProducts().remove(product2);
+                partService.save(part);
+            }
+            product2.getParts().removeAll(product2.getParts());
+            productService.save(product2);
+            productService.deleteById(theId);
+
+            return "confirmationdeleteproduct";
+        }
     }
 
     @PostMapping("/associatepart")
