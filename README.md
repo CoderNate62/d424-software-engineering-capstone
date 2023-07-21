@@ -21,7 +21,7 @@ AWS RDS hosting
 Usage Instructions
 This application will be hosted using AWS Elastic Beanstalk, which would allow for direct online acces. However, if running locally:
 Run the Spring Boot application: mvn spring-boot:run
-Navigate to http://localhost:8080 to interact with the application
+Navigate to http://localhost:5000 to interact with the application
 Note: The current PostgresSQL database is hosted on AWS RDS, but if a local instance is desired: Ensure your PostgreSQL database is properly set up and accessible. Please refer to src/main/resources/application.properties to manage your database connection details.
 
 Contribution Guidelines
