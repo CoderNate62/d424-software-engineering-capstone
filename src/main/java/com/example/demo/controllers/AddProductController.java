@@ -83,7 +83,6 @@ public class AddProductController {
     public String submitForm(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model theModel, Principal principal, RedirectAttributes redirectAttributes) {
         theModel.addAttribute("product", product);
 
-
         // get logged-in user
         User user = userRepository.findByUsername(principal.getName());
 
@@ -170,7 +169,6 @@ public class AddProductController {
     public String submitEditForm(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model theModel, Principal principal, RedirectAttributes redirectAttributes) {
         theModel.addAttribute("product", product);
 
-
         // get logged-in user
         User user = userRepository.findByUsername(principal.getName());
 
@@ -189,17 +187,15 @@ public class AddProductController {
         else {
             ProductService repo = productService;
 
-            // Set the user for the product
-            product.setUser(user);
-
-            productService.save(product);
+            //Fetch the quantity of the old product
+            Product product2 = repo.findById((int) product.getId());
 
             // Add product id to the flash attributes
             redirectAttributes.addFlashAttribute("productId", product.getId());
             redirectAttributes.addFlashAttribute("productName", product.getName());
 
             if(product.getId()!=0) {
-                Product product2 = repo.findById((int) product.getId());
+
                 if(product.getInv()- product2.getInv()>0) {
                     for (Part p : product2.getParts()) {
                         int inv = p.getInv();
@@ -212,9 +208,13 @@ public class AddProductController {
 
                         // Subtract the correct amount from the part's inventory
                         int quantityInProduct = productPart.getQuantity();
+
                         int reductionInInventory = (product.getInv() - product2.getInv()) * quantityInProduct;
+
                         p.setInv(inv - reductionInInventory);
                         partService.save(p);
+
+                        Part updatedPart = partService.findById((int) p.getId());
                     }
                 }
             }
